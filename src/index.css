@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-fg);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-fg);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-fg);
+
+  --color-border: var(--border-c);
+  --color-input: var(--border-c);
+  --color-ring: var(--ring-c);
+
+  --color-sidebar-background: var(--bg);
+  --color-sidebar-foreground: var(--fg);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-fg);
+  --color-sidebar-accent: var(--secondary);
+  --color-sidebar-accent-foreground: var(--secondary-fg);
+  --color-sidebar-border: var(--border-c);
+  --color-sidebar-ring: var(--ring-c);
+
+  --color-indigo: var(--indigo);
+  --color-indigo-light: var(--indigo-lt);
+  --color-cream: var(--bg);
+  --color-cream-dark: var(--secondary);
+  --color-green: var(--green-c);
+  --color-green-light: var(--green-lt);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --bg: #faf7f2;
+  --fg: #1a1744;
+
+  --card: #fdfcfa;
+  --card-fg: #1a1744;
+
+  --primary: #2d2866;
+  --primary-fg: #fefce8;
+
+  --secondary: #f0ebe1;
+  --secondary-fg: #1a1744;
+
+  --muted: #ede8dd;
+  --muted-fg: #6b6580;
+
+  --accent: #059669;
+  --accent-fg: #ffffff;
+
+  --destructive: #ef4444;
+  --destructive-fg: #ffffff;
+
+  --border-c: #e2dace;
+  --ring-c: #2d2866;
+
+  --indigo: #2d2866;
+  --indigo-lt: #4a3fa0;
+  --green-c: #059669;
+  --green-lt: #10b981;
+}
+
+.dark {
+  --bg: #0f0d1e;
+  --fg: #e8e2d4;
+
+  --card: #1a1730;
+  --card-fg: #e8e2d4;
+
+  --primary: #d4b87a;
+  --primary-fg: #12101f;
+
+  --secondary: #252240;
+  --secondary-fg: #e8e2d4;
+
+  --muted: #252240;
+  --muted-fg: #8a82a0;
+
+  --accent: #10b981;
+  --accent-fg: #ffffff;
+
+  --destructive: #7f1d1d;
+  --destructive-fg: #fecaca;
+
+  --border-c: #302c50;
+  --ring-c: #d4b87a;
+
+  --indigo: #4a3fa0;
+  --indigo-lt: #7c6fd0;
+  --green-c: #10b981;
+  --green-lt: #34d399;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Skeleton animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--muted) 25%, var(--secondary) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.5rem;
+}
